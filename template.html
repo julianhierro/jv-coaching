@@ -173,14 +173,6 @@ footer{background:#000;color:#9aa29a;text-align:center;font-size:12.5px;letter-s
   <section id="apply">
     <div class="wrap">
       <h2><span class="hl">IT'S YOUR TURN NOW!</span></h2>
-      <div class="apply">
-        <h3>Apply &amp; Schedule Your Free Consultation👇</h3>
-        <form class="form" id="app" novalidate>
-          <input class="hp" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          {{FORM}}
-          <div class="sendrow"><button class="btn" type="submit" id="go">Submit</button><p id="msg"></p></div>
-        </form>
-      </div>
     </div>
   </section>
 </main>
@@ -203,50 +195,6 @@ document.addEventListener('click', function (ev) {
 });
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') lb.classList.remove('on'); });
 
-// application
-(function () {
-  var API = new URLSearchParams(location.search).get('api') && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-    ? new URLSearchParams(location.search).get('api') : '{{API}}';
-  var CAL = '{{CAL}}';
-  var form = document.getElementById('app'), go = document.getElementById('go'), msg = document.getElementById('msg');
-  var p = new URLSearchParams(location.search);
-  ['first_name', 'last_name', 'email', 'phone'].forEach(function (k) {
-    var v = p.get(k); if (v && v.indexOf('{'+'{') < 0) form.elements[k].value = v;
-  });
-  function bad(el, text) { el.classList.add('bad'); el.querySelector('.err').textContent = text; }
-  form.addEventListener('input', function (ev) { var fq = ev.target.closest('.fq'); if (fq) fq.classList.remove('bad'); });
-  form.addEventListener('change', function (ev) { var fq = ev.target.closest('.fq'); if (fq) fq.classList.remove('bad'); });
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault(); msg.textContent = '';
-    var data = {}, first = null;
-    form.querySelectorAll('.fq').forEach(function (fq) {
-      fq.classList.remove('bad');
-      if (fq.tagName === 'FIELDSET') {
-        var k = fq.dataset.k, vals = [].map.call(fq.querySelectorAll('input:checked'), function (i) { return i.value; });
-        data[k] = vals;
-        if (fq.classList.contains('req') && !vals.length) { bad(fq, 'Please pick at least one.'); first = first || fq; }
-      } else {
-        var i = fq.querySelector('input'); data[i.name] = i.value.trim();
-        if (i.required && !data[i.name]) { bad(fq, 'This field is required.'); first = first || fq; }
-        else if (i.type === 'email' && data[i.name] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data[i.name])) { bad(fq, 'Please enter a valid email.'); first = first || fq; }
-      }
-    });
-    if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    data._hp = form.elements._hp.value;
-    go.disabled = true; go.textContent = 'Sending…';
-    fetch(API + '/coaching-apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'error'); return j; }); })
-      .then(function () {
-        try { fbq('trackCustom', 'SubmitApplication'); fbq('track', 'Lead'); } catch (e) {}
-        var q = new URLSearchParams({ first_name: data.first_name, last_name: data.last_name, email: data.email, phone: data.phone });
-        setTimeout(function () { location.href = CAL + '?' + q.toString(); }, 400);
-      })
-      .catch(function () {
-        go.disabled = false; go.textContent = 'Submit';
-        msg.textContent = 'Something went wrong. Please try again.';
-      });
-  });
-})();
 </script>
 </body>
 </html>

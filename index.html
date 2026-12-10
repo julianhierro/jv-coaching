@@ -173,14 +173,6 @@ footer{background:#000;color:#9aa29a;text-align:center;font-size:12.5px;letter-s
   <section id="apply">
     <div class="wrap">
       <h2><span class="hl">IT'S YOUR TURN NOW!</span></h2>
-      <div class="apply">
-        <h3>Apply &amp; Schedule Your Free Consultation👇</h3>
-        <form class="form" id="app" novalidate>
-          <input class="hp" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="fq half"><label for="f-first_name">First Name *</label><input id="f-first_name" name="first_name" type="text" placeholder="First Name" autocomplete="given-name" required><p class="err"></p></div><div class="fq half"><label for="f-last_name">Last Name *</label><input id="f-last_name" name="last_name" type="text" placeholder="Last Name" autocomplete="family-name" required><p class="err"></p></div><div class="fq"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" placeholder="Email" autocomplete="email" required><p class="err"></p></div><div class="fq"><label for="f-phone">Phone Number *</label><input id="f-phone" name="phone" type="tel" placeholder="Include Country Code Ex. +1### ### ####" autocomplete="tel" required><p class="err"></p></div><div class="fq"><label for="f-instagram">What&#x27;s your Instagram handle? (Ex. @julianhierro)</label><input id="f-instagram" name="instagram" type="text" placeholder="(Ex. @julianhierro)"><p class="err"></p></div><fieldset class="fq req" data-k="goals"><legend>What are your goals?*</legend><div class="opts"><label class="opt"><input type="checkbox" name="goals" value="Weight | Fat-loss"><span>Weight | Fat-loss</span></label><label class="opt"><input type="checkbox" name="goals" value="Tone-up"><span>Tone-up</span></label><label class="opt"><input type="checkbox" name="goals" value="Improve Health"><span>Improve Health</span></label><label class="opt"><input type="checkbox" name="goals" value="Build my booty"><span>Build my booty</span></label><label class="opt"><input type="checkbox" name="goals" value="All the above"><span>All the above</span></label></div><p class="err"></p></fieldset><fieldset class="fq" data-k="habits"><legend>What bad habits have gotten you to this point?</legend><div class="opts"><label class="opt"><input type="checkbox" name="habits" value="Procrastination"><span>Procrastination</span></label><label class="opt"><input type="checkbox" name="habits" value="Emotional eating "><span>Emotional eating</span></label><label class="opt"><input type="checkbox" name="habits" value="Binge eating"><span>Binge eating</span></label><label class="opt"><input type="checkbox" name="habits" value="Laziness "><span>Laziness</span></label><label class="opt"><input type="checkbox" name="habits" value="No structure"><span>No structure</span></label><label class="opt"><input type="checkbox" name="habits" value="Other"><span>Other</span></label></div><p class="err"></p></fieldset><fieldset class="fq" data-k="why_now"><legend>Why is now the time to change?</legend><div class="opts"><label class="opt"><input type="checkbox" name="why_now" value="I&#x27;m tired of the image I see in the mirror."><span>I&#x27;m tired of the image I see in the mirror.</span></label><label class="opt"><input type="checkbox" name="why_now" value="I&#x27;m concerned about my health."><span>I&#x27;m concerned about my health.</span></label><label class="opt"><input type="checkbox" name="why_now" value="My energy levels are non-existent"><span>My energy levels are non-existent</span></label><label class="opt"><input type="checkbox" name="why_now" value="I feel lost and don&#x27;t know how to accomplish my fitness goals"><span>I feel lost and don&#x27;t know how to accomplish my fitness goals</span></label><label class="opt"><input type="checkbox" name="why_now" value="All of the above"><span>All of the above</span></label></div><p class="err"></p></fieldset><fieldset class="fq" data-k="how_soon"><legend>How soon are you looking to get started?</legend><div class="opts"><label class="opt"><input type="checkbox" name="how_soon" value="NOW I CAN&#x27;T WAIT!! (or within 1 week)"><span>NOW I CAN&#x27;T WAIT!! (or within 1 week)</span></label><label class="opt"><input type="checkbox" name="how_soon" value="Within 1-2 months (please, comeback when you&#x27;re ready to start now)"><span>Within 1-2 months (please, comeback when you&#x27;re ready to start now)</span></label></div><p class="err"></p></fieldset><fieldset class="fq" data-k="invest"><legend>We&#x27;re ONLY looking for people who are serious about making a lifestyle change and investing in their health and fitness.  This is NOT free. Are you willing to invest significantly financially, emotionally, and with time and energy to accomplish your fitness goals?</legend><div class="opts"><label class="opt"><input type="checkbox" name="invest" value="Yes, I&#x27;m ready to invest financially, emotionally, and with my time and energy change my life."><span>Yes, I&#x27;m ready to invest financially, emotionally, and with my time and energy change my life.</span></label><label class="opt"><input type="checkbox" name="invest" value="No, I&#x27;m not ready (STOP filling this form, and come back when you&#x27;re ready)"><span>No, I&#x27;m not ready (STOP filling this form, and come back when you&#x27;re ready)</span></label></div><p class="err"></p></fieldset><div class="fq"><label for="f-reason">What&#x27;s the main reason you want to do this transformation?</label><input id="f-reason" name="reason" type="text" placeholder="(For my health, for my kids, improve self confidence)"><p class="err"></p></div><fieldset class="fq" data-k="attend"><legend>We take your application very seriously, and we expect you to take your goals very seriously. Please confirm that you&#x27;ll attend the appointment in a quiet place, ready to take notes and dive in! If you need to reschedule, please do so with at least 24 hours in advance.</legend><div class="opts"><label class="opt"><input type="checkbox" name="attend" value="Yes, I understand, and I&#x27;ll be there on time and ready"><span>Yes, I understand, and I&#x27;ll be there on time and ready</span></label><label class="opt"><input type="checkbox" name="attend" value="Not sure if I&#x27;ll make it (please don&#x27;t book)"><span>Not sure if I&#x27;ll make it (please don&#x27;t book)</span></label></div><p class="err"></p></fieldset>
-          <div class="sendrow"><button class="btn" type="submit" id="go">Submit</button><p id="msg"></p></div>
-        </form>
-      </div>
     </div>
   </section>
 </main>
@@ -203,50 +195,6 @@ document.addEventListener('click', function (ev) {
 });
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') lb.classList.remove('on'); });
 
-// application
-(function () {
-  var API = new URLSearchParams(location.search).get('api') && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-    ? new URLSearchParams(location.search).get('api') : 'https://jv-intake.julianhierro.workers.dev';
-  var CAL = 'https://info.jackedvegans.com/calendar';
-  var form = document.getElementById('app'), go = document.getElementById('go'), msg = document.getElementById('msg');
-  var p = new URLSearchParams(location.search);
-  ['first_name', 'last_name', 'email', 'phone'].forEach(function (k) {
-    var v = p.get(k); if (v && v.indexOf('{'+'{') < 0) form.elements[k].value = v;
-  });
-  function bad(el, text) { el.classList.add('bad'); el.querySelector('.err').textContent = text; }
-  form.addEventListener('input', function (ev) { var fq = ev.target.closest('.fq'); if (fq) fq.classList.remove('bad'); });
-  form.addEventListener('change', function (ev) { var fq = ev.target.closest('.fq'); if (fq) fq.classList.remove('bad'); });
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault(); msg.textContent = '';
-    var data = {}, first = null;
-    form.querySelectorAll('.fq').forEach(function (fq) {
-      fq.classList.remove('bad');
-      if (fq.tagName === 'FIELDSET') {
-        var k = fq.dataset.k, vals = [].map.call(fq.querySelectorAll('input:checked'), function (i) { return i.value; });
-        data[k] = vals;
-        if (fq.classList.contains('req') && !vals.length) { bad(fq, 'Please pick at least one.'); first = first || fq; }
-      } else {
-        var i = fq.querySelector('input'); data[i.name] = i.value.trim();
-        if (i.required && !data[i.name]) { bad(fq, 'This field is required.'); first = first || fq; }
-        else if (i.type === 'email' && data[i.name] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data[i.name])) { bad(fq, 'Please enter a valid email.'); first = first || fq; }
-      }
-    });
-    if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    data._hp = form.elements._hp.value;
-    go.disabled = true; go.textContent = 'Sending…';
-    fetch(API + '/coaching-apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'error'); return j; }); })
-      .then(function () {
-        try { fbq('trackCustom', 'SubmitApplication'); fbq('track', 'Lead'); } catch (e) {}
-        var q = new URLSearchParams({ first_name: data.first_name, last_name: data.last_name, email: data.email, phone: data.phone });
-        setTimeout(function () { location.href = CAL + '?' + q.toString(); }, 400);
-      })
-      .catch(function () {
-        go.disabled = false; go.textContent = 'Submit';
-        msg.textContent = 'Something went wrong. Please try again.';
-      });
-  });
-})();
 </script>
 </body>
 </html>
